@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "creation": "2026-06-07 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "section_break_assets",
+  "cash_account",
+  "bank_account",
+  "column_break_assets",
+  "operator_accounts_parent",
+  "wallet_accounts_parent",
+  "section_break_income",
+  "recharge_commission_account",
+  "recharge_sales_account",
+  "mfs_commission_income_account",
+  "section_break_expense",
+  "recharge_expense_account",
+  "salary_expense_account",
+  "rent_expense_account",
+  "column_break_expense",
+  "electricity_expense_account",
+  "internet_expense_account",
+  "expenses_parent",
+  "section_break_liabilities",
+  "customer_due_account",
+  "supplier_due_account",
+  "liabilities_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_assets",
+   "fieldtype": "Section Break",
+   "label": "Assets"
+  },
+  {
+   "fieldname": "cash_account",
+   "fieldtype": "Link",
+   "label": "Cash in Hand Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_assets",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "operator_accounts_parent",
+   "fieldtype": "Link",
+   "label": "Operator Accounts Parent",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wallet_accounts_parent",
+   "fieldtype": "Link",
+   "label": "Wallet Accounts Parent",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_income",
+   "fieldtype": "Section Break",
+   "label": "Income"
+  },
+  {
+   "fieldname": "recharge_commission_account",
+   "fieldtype": "Link",
+   "label": "Recharge Commission Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recharge_sales_account",
+   "fieldtype": "Link",
+   "label": "Recharge Sales Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mfs_commission_income_account",
+   "fieldtype": "Link",
+   "label": "MFS Commission Fallback Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "section_break_expense",
+   "fieldtype": "Section Break",
+   "label": "Expense"
+  },
+  {
+   "fieldname": "recharge_expense_account",
+   "fieldtype": "Link",
+   "label": "Recharge Expense Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salary_expense_account",
+   "fieldtype": "Link",
+   "label": "Salary Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "rent_expense_account",
+   "fieldtype": "Link",
+   "label": "Rent Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_expense",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "electricity_expense_account",
+   "fieldtype": "Link",
+   "label": "Electricity Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "internet_expense_account",
+   "fieldtype": "Link",
+   "label": "Internet Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "expenses_parent",
+   "fieldtype": "Link",
+   "label": "Expenses Parent",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_liabilities",
+   "fieldtype": "Section Break",
+   "label": "Liabilities"
+  },
+  {
+   "fieldname": "customer_due_account",
+   "fieldtype": "Link",
+   "label": "Customer Due Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier_due_account",
+   "fieldtype": "Link",
+   "label": "Supplier Due Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "liabilities_parent",
+   "fieldtype": "Link",
+   "label": "Liabilities Parent",
+   "options": "Account",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-06-07 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Recharge App",
+ "name": "Recharge App Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

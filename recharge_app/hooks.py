@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -27,6 +27,13 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/recharge_app/css/recharge_app.css"
 # app_include_js = "/assets/recharge_app/js/recharge_app.js"
+
+doctype_js = {
+	"Mobile Recharge Entry": "public/js/recharge_cost_center.js",
+	"Wallet Transaction": "public/js/recharge_cost_center.js",
+	"Mobile Operator": "public/js/recharge_cost_center.js",
+	"Wallet Provider": "public/js/recharge_cost_center.js",
+}
 
 # include js, css files in header of web template
 # web_include_css = "/assets/recharge_app/css/recharge_app.css"
@@ -86,7 +93,8 @@ app_license = "mit"
 # ------------
 
 # before_install = "recharge_app.install.before_install"
-# after_install = "recharge_app.install.after_install"
+after_install = "recharge_app.install.after_install"
+after_migrate = "recharge_app.install.after_migrate"
 
 # Uninstallation
 # ------------

@@ -1,0 +1,38 @@
+// Copyright (c) 2026, test and contributors
+// For license information, please see license.txt
+
+frappe.query_reports["Recharge Report"] = {
+	filters: [
+		{
+			fieldname: "from_date",
+			label: __("From Date"),
+			fieldtype: "Date",
+			default: frappe.datetime.get_today(),
+		},
+		{
+			fieldname: "to_date",
+			label: __("To Date"),
+			fieldtype: "Date",
+			default: frappe.datetime.get_today(),
+		},
+		{
+			fieldname: "company",
+			label: __("Company"),
+			fieldtype: "Link",
+			options: "Company",
+			default: frappe.defaults.get_user_default("Company"),
+		},
+		{
+			fieldname: "cost_center",
+			label: __("Branch"),
+			fieldtype: "Link",
+			options: "Cost Center",
+		},
+		{
+			fieldname: "operator",
+			label: __("Operator"),
+			fieldtype: "Link",
+			options: "Mobile Operator",
+		},
+	],
+};
