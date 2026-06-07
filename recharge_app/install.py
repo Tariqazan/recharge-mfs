@@ -28,6 +28,27 @@ REPORT_NAMES = [
 
 WORKSPACE_NAMES = ["recharge_app"]
 PAGE_NAMES = ["recharge_dashboard"]
+MODULE_NAME = "Recharge App"
+
+REPORT_DETAILS = {
+	"daily_cash_book": ("daily-cash-book", "Journal Entry"),
+	"recharge_report": ("recharge-report", "Mobile Recharge Entry"),
+	"bkash_report": ("bkash-report", "Wallet Transaction"),
+	"nagad_report": ("nagad-report", "Wallet Transaction"),
+	"rocket_report": ("rocket-report", "Wallet Transaction"),
+	"profit_report": ("profit-report", "Mobile Recharge Entry"),
+	"commission_report": ("commission-report", "Mobile Recharge Entry"),
+}
+
+LEGACY_REPORT_NAMES = {
+	"Daily Cash Book": "daily-cash-book",
+	"Recharge Report": "recharge-report",
+	"bKash Report": "bkash-report",
+	"Nagad Report": "nagad-report",
+	"Rocket Report": "rocket-report",
+	"Profit Report": "profit-report",
+	"Commission Report": "commission-report",
+}
 
 OPERATORS = [
 	("Grameenphone", "GP", 3),
@@ -73,16 +94,35 @@ WALLET_PROVIDERS = [
 
 def sync_schema():
 	for doctype in DOCTYPE_NAMES:
-		frappe.reload_doc("recharge_app", "doctype", doctype, force=True)
+		frappe.reload_doc(MODULE_NAME, "doctype", doctype, force=True)
 
 	for report in REPORT_NAMES:
-		frappe.reload_doc("recharge_app", "report", report, force=True)
+		frappe.reload_doc(MODULE_NAME, "report", report, force=True)
 
 	for workspace in WORKSPACE_NAMES:
-		frappe.reload_doc("recharge_app", "workspace", workspace, force=True)
+		frappe.reload_doc(MODULE_NAME, "workspace", workspace, force=True)
 
 	for page in PAGE_NAMES:
-		frappe.reload_doc("recharge_app", "page", page, force=True)
+		frappe.reload_doc(MODULE_NAME, "page", page, force=True)
+
+	ensure_reports()
+
+
+def ensure_reports():
+	for folder, (report_name, ref_doctype) in REPORT_DETAILS.items():
+		frappe.reload_doc(MODULE_NAME, "report", folder, force=True)
+		if not frappe.db.exists("Report", report_name):
+			continue
+		if not frappe.db.get_value("Report", report_name, "ref_doctype"):
+			frappe.db.set_value("Report", report_name, "ref_doctype", ref_doctype, update_modified=False)
+
+	for old_name, new_name in LEGACY_REPORT_NAMES.items():
+		if old_name == new_name or not frappe.db.exists("Report", old_name):
+			continue
+		if frappe.db.exists("Report", new_name):
+			frappe.delete_doc("Report", old_name, force=True, ignore_permissions=True)
+			continue
+		frappe.rename_doc("Report", old_name, new_name, force=True, merge=True)
 
 
 def after_install():

@@ -5,3 +5,4 @@ recharge_app.patches.remove_recharge_branch_doctypes
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+recharge_app.patches.rename_reports_to_slug
