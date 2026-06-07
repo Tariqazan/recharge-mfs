@@ -1,0 +1,225 @@
+[
+ {
+  "charts": [],
+  "content": "[{\"id\":\"hdr1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Recharge App</b></span>\",\"col\":12}},{\"id\":\"shortcut1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Recharge Dashboard\",\"col\":4}}]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "money-coins-1",
+  "indicator_color": "blue",
+  "is_hidden": 0,
+  "label": "Recharge App",
+  "links": [
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Dashboard",
+    "link_count": 1,
+    "onboard": 0,
+    "type": "Card Break"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Recharge Dashboard",
+    "link_count": 0,
+    "link_to": "recharge-dashboard",
+    "link_type": "Page",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Transactions",
+    "link_count": 2,
+    "onboard": 0,
+    "type": "Card Break"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Mobile Recharge Entry",
+    "link_count": 0,
+    "link_to": "Mobile Recharge Entry",
+    "link_type": "DocType",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Wallet Transaction",
+    "link_count": 0,
+    "link_to": "Wallet Transaction",
+    "link_type": "DocType",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Masters",
+    "link_count": 2,
+    "onboard": 0,
+    "type": "Card Break"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Mobile Operator",
+    "link_count": 0,
+    "link_to": "Mobile Operator",
+    "link_type": "DocType",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Wallet Provider",
+    "link_count": 0,
+    "link_to": "Wallet Provider",
+    "link_type": "DocType",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Accounting",
+    "link_count": 1,
+    "onboard": 0,
+    "type": "Card Break"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Recharge App Settings",
+    "link_count": 0,
+    "link_to": "Recharge App Settings",
+    "link_type": "DocType",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 0,
+    "label": "Reports",
+    "link_count": 8,
+    "onboard": 0,
+    "type": "Card Break"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Daily Cash Book",
+    "link_count": 0,
+    "link_to": "daily-cash-book",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Recharge Report",
+    "link_count": 0,
+    "link_to": "recharge-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "bKash Report",
+    "link_count": 0,
+    "link_to": "bkash-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Nagad Report",
+    "link_count": 0,
+    "link_to": "nagad-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Rocket Report",
+    "link_count": 0,
+    "link_to": "rocket-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Profit Report",
+    "link_count": 0,
+    "link_to": "profit-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   },
+   {
+    "hidden": 0,
+    "is_query_report": 1,
+    "label": "Commission Report",
+    "link_count": 0,
+    "link_to": "commission-report",
+    "link_type": "Report",
+    "onboard": 0,
+    "type": "Link"
+   }
+  ],
+  "module": "Recharge App",
+  "name": "Recharge App",
+  "number_cards": [],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": "",
+  "roles": [],
+  "sequence_id": 20.0,
+  "shortcuts": [
+   {
+    "color": "Blue",
+    "label": "Recharge Dashboard",
+    "link_to": "recharge-dashboard",
+    "type": "Page"
+   },
+   {
+    "color": "Cyan",
+    "doc_view": "List",
+    "label": "Mobile Recharge",
+    "link_to": "Mobile Recharge Entry",
+    "type": "DocType"
+   },
+   {
+    "color": "Green",
+    "doc_view": "List",
+    "label": "Wallet Transaction",
+    "link_to": "Wallet Transaction",
+    "type": "DocType"
+   },
+   {
+    "color": "Orange",
+    "label": "Profit Report",
+    "link_to": "Profit Report",
+    "type": "Report"
+   }
+  ],
+  "title": "Recharge App"
+ }
+]

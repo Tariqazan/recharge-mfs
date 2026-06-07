@@ -18,4 +18,4 @@ def execute():
 		if frappe.db.exists("Report", new_name):
 			frappe.delete_doc("Report", old_name, force=True, ignore_permissions=True)
 			continue
-		frappe.rename_doc("Report", old_name, new_name, force=True, merge=True)
+		frappe.rename_doc("Report", old_name, new_name, force=True)
