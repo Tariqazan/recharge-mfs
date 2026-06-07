@@ -19,6 +19,11 @@ RENT = "Rent"
 ELECTRICITY = "Electricity"
 INTERNET = "Internet"
 
+ASSET_PARENT_NAMES = ["Current Assets", "Application of Funds (Assets)"]
+INCOME_PARENT_NAMES = ["Direct Income", "Income"]
+LIABILITY_PARENT_NAMES = ["Current Liabilities", "Loans (Liabilities)", "Liabilities"]
+EXPENSE_PARENT_NAMES = ["Direct Expenses", "Expenses", "Indirect Expenses"]
+
 WALLET_COMMISSION_MAP = {
 	"BK": BKASH_COMMISSION,
 	"NG": NAGAD_COMMISSION,
@@ -28,32 +33,38 @@ WALLET_COMMISSION_MAP = {
 from recharge_app.utils.cost_center import setup_cost_centers
 
 
-def setup_chart_of_accounts(company=None):
-	company = company or frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(
+def get_companies_for_setup():
+	default = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(
 		"Global Defaults", "default_company"
 	)
-	if not company:
-		return
+	companies = [row.name for row in frappe.get_all("Company", fields=["name"])]
+	if not companies:
+		return []
+	if default and default in companies:
+		return [default] + [company for company in companies if company != default]
+	return companies
 
-	abbr = frappe.get_cached_value("Company", company, "abbr")
-	current_assets = f"Current Assets - {abbr}"
-	direct_income = f"Direct Income - {abbr}"
-	current_liabilities = f"Current Liabilities - {abbr}"
-	direct_expenses = f"Direct Expenses - {abbr}" if frappe.db.exists(
-		"Account", f"Direct Expenses - {abbr}"
-	) else f"Expenses - {abbr}"
-	cash_account = f"Cash - {abbr}"
+
+def setup_chart_of_accounts(company=None):
+	companies = [company] if company else get_companies_for_setup()
+	for current_company in companies:
+		if current_company:
+			_setup_chart_of_accounts_for_company(current_company)
+
+
+def _setup_chart_of_accounts_for_company(company):
+	current_assets = resolve_parent_account(company, ASSET_PARENT_NAMES, "Asset", "Recharge Assets")
+	direct_income = resolve_parent_account(company, INCOME_PARENT_NAMES, "Income", "Recharge Income")
+	current_liabilities = resolve_parent_account(
+		company, LIABILITY_PARENT_NAMES, "Liability", "Recharge Liabilities"
+	)
+	direct_expenses = resolve_parent_account(company, EXPENSE_PARENT_NAMES, "Expense", "Recharge Expenses")
+	cash_account = resolve_cash_account(company)
 	bank_account = frappe.db.get_value(
 		"Account",
 		{"company": company, "account_type": "Bank", "is_group": 0},
 		"name",
 	)
-
-	if not frappe.db.exists("Account", current_assets):
-		frappe.throw(_("Current Assets account not found for company {0}").format(company))
-
-	if not frappe.db.exists("Account", current_liabilities):
-		current_liabilities = current_assets
 
 	operator_parent = ensure_account(OPERATOR_PARENT, company, current_assets, is_group=1)
 	wallet_parent = ensure_account(WALLET_PARENT, company, current_assets, is_group=1)
@@ -77,7 +88,7 @@ def setup_chart_of_accounts(company=None):
 	settings = frappe.get_single("Recharge App Settings")
 	_migrate_legacy_settings(settings, company)
 	settings.company = company
-	if frappe.db.exists("Account", cash_account):
+	if cash_account:
 		settings.cash_account = cash_account
 	if bank_account:
 		settings.bank_account = bank_account
@@ -103,6 +114,69 @@ def setup_chart_of_accounts(company=None):
 	_link_wallet_commission_accounts()
 	setup_cost_centers(company)
 	frappe.db.commit()
+
+
+def resolve_parent_account(company, preferred_names, root_type, fallback_name):
+	parent = resolve_account_name(company, preferred_names, is_group=1)
+	if parent:
+		return parent
+
+	root = frappe.db.get_value(
+		"Account",
+		{"company": company, "root_type": root_type, "is_group": 1},
+		"name",
+		order_by="lft asc",
+	)
+	if not root:
+		frappe.throw(
+			_("No {0} account group found for company {1}. Please set up a Chart of Accounts first.").format(
+				root_type, company
+			)
+		)
+
+	return ensure_account(fallback_name, company, root, is_group=1)
+
+
+def resolve_account_name(company, preferred_names, is_group=1, account_type=None):
+	abbr = frappe.get_cached_value("Company", company, "abbr")
+
+	for name in preferred_names:
+		candidate = f"{name} - {abbr}"
+		if frappe.db.exists("Account", {"name": candidate, "company": company}):
+			return candidate
+
+	for name in preferred_names:
+		account = frappe.db.get_value(
+			"Account",
+			{
+				"company": company,
+				"account_name": name,
+				"is_group": is_group,
+				**({"account_type": account_type} if account_type else {}),
+			},
+			"name",
+		)
+		if account:
+			return account
+
+	return None
+
+
+def resolve_cash_account(company):
+	cash = frappe.get_cached_value("Company", company, "default_cash_account")
+	if cash and frappe.db.exists("Account", cash):
+		return cash
+
+	abbr = frappe.get_cached_value("Company", company, "abbr")
+	for name in [f"Cash - {abbr}", "Cash"]:
+		if frappe.db.exists("Account", {"name": name, "company": company}):
+			return name
+
+	return frappe.db.get_value(
+		"Account",
+		{"company": company, "account_type": "Cash", "is_group": 0},
+		"name",
+	)
 
 
 def ensure_account(account_name, company, parent_account, is_group=0, account_type=None):
