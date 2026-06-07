@@ -1,505 +1,308 @@
-# Recharge App — User Manual
+# Recharge App — User Guide
 
-A complete guide for running **mobile recharge**, **MFS (bKash / Nagad / Rocket)**, and **accounting** in ERPNext using the Recharge App.
-
----
-
-## Table of Contents
-
-1. [Overview](#1-overview)
-2. [Installation & First-Time Setup](#2-installation--first-time-setup)
-3. [Recharge App Workspace](#3-recharge-app-workspace)
-4. [Dashboard](#4-dashboard)
-5. [Master Data](#5-master-data)
-6. [Mobile Recharge](#6-mobile-recharge)
-7. [Wallet / MFS Transactions](#7-wallet--mfs-transactions)
-8. [Balance Purchase (Stock)](#8-balance-purchase-stock)
-9. [Multi-Branch (Cost Center)](#9-multi-branch-cost-center)
-10. [Accounting](#10-accounting)
-11. [Cash Expenses](#11-cash-expenses)
-12. [Reports](#12-reports)
-13. [Daily Workflow](#13-daily-workflow)
-14. [Troubleshooting](#14-troubleshooting)
+**For shop staff and agents**  
+This guide explains how to use the app in plain language. You do not need to know accounting or computers in depth.
 
 ---
 
-## 1. Overview
+## What is this app?
 
-Recharge App helps mobile recharge shops and agent points manage:
+Recharge App helps you run a **mobile recharge shop** or **agent point** in one place:
 
-| Module | What it does |
-|--------|----------------|
-| **Mobile Recharge** | GP, Robi, Airtel, Banglalink, Teletalk flexiload with commission |
-| **MFS / Wallet** | bKash, Nagad, Rocket — Cash In, Cash Out, Send Money, Payment |
-| **Stock** | Buy operator/wallet balance (float) from cash or supplier credit |
-| **Accounting** | Automatic Journal Entries on every submit |
-| **Reports** | Daily cash, profit, commission, operator & provider wise summaries |
-| **Multi-Branch** | Track cash, wallet & profit per branch using ERPNext **Cost Center** |
+- Sell **mobile recharge** (GP, Robi, Airtel, Banglalink, Teletalk)
+- Do **bKash, Nagad, Rocket** work (Cash In, Cash Out, Send Money, Payment)
+- See **today’s sales, profit, and balances**
+- Keep **cash and records** correct for each **branch** (shop location)
 
-Every submitted transaction creates a **Journal Entry** in ERPNext. No manual bookkeeping is needed for routine recharge and MFS work.
+When you **Submit** a sale, the system saves it and updates accounts automatically. You only need to enter the sale correctly.
 
 ---
 
-## 2. Installation & First-Time Setup
+## How to open the app
 
-### Install the app (Administrator)
-
-```bash
-cd /path/to/your/bench
-bench get-app /path/to/recharge_app --branch version-16
-bench --site your-site install-app recharge_app
-bench --site your-site migrate
-```
-
-> **Note:** Recharge App requires **ERPNext** to be installed.
-
-### Automatic setup on install / migrate
-
-The app automatically:
-
-- Creates **5 mobile operators** (GP, Robi, Airtel, Banglalink, Teletalk) with default commission %
-- Creates **3 wallet providers** (bKash, Nagad, Rocket) with default service rates
-- Sets up the **Chart of Accounts** (cash, operator wallets, MFS wallets, income, expense, liabilities)
-- Creates **Cost Centers** for branches: **Main Branch**, **Branch 1**, **Branch 2**
-- Sets **Main Branch** as the default cost center
-
-### Verify settings
-
-Go to **Recharge App → Recharge App Settings** and confirm:
-
-- **Company** is set
-- **Cash Account**, **Recharge Commission**, **Recharge Sales**, **Customer Due**, **Supplier Due** accounts are linked
-- Operator and Wallet account parents are configured
-
-If accounts are missing, run:
-
-```bash
-bench --site your-site execute recharge_app.install.after_migrate
-```
+1. Log in to ERPNext (your shop system).
+2. On the left menu, open **Recharge App**.
+3. You will see shortcuts for:
+   - **Recharge Dashboard** — today’s summary
+   - **Mobile Recharge Entry** — sell recharge
+   - **Wallet Transaction** — bKash / Nagad / Rocket
+   - **Reports** — end-of-day and profit reports
 
 ---
 
-## 3. Recharge App Workspace
+## Before you start (first day)
 
-Open **Recharge App** from the ERPNext desk sidebar.
+Ask your **manager or admin** to confirm these are set up once:
 
-| Section | Links |
-|---------|-------|
-| **Dashboard** | Recharge Dashboard (today's summary) |
-| **Transactions** | Mobile Recharge Entry, Wallet Transaction |
-| **Masters** | Mobile Operator, Wallet Provider |
-| **Accounting** | Recharge App Settings |
-| **Reports** | Daily Cash Book, Recharge Report, bKash/Nagad/Rocket Reports, Profit Report, Commission Report |
+- Your **company** and **cash account** are linked in **Recharge App Settings**
+- **Operators** (GP, Robi, etc.) and **wallet providers** (bKash, Nagad, Rocket) exist
+- Your **branch** names are ready (e.g. Main Branch, Branch 1)
+
+You normally **do not** need to change settings. If something says “account not set,” tell your admin.
 
 ---
 
-## 4. Dashboard
+## Dashboard — check today at a glance
 
-**Path:** Recharge App → **Recharge Dashboard**  
-**URL:** `/app/recharge-dashboard`
+**Open:** Recharge App → **Recharge Dashboard**
 
-### Today Summary
+Use this in the **morning** and **evening**.
 
-| Card | Description |
+| What you see | What it means |
+|--------------|----------------|
+| Total Recharge | How much recharge you sold today |
+| Total Cash In | How much MFS cash-in you did today |
+| Total Cash Out | How much MFS cash-out you did today |
+| Total Profit | Your commission/profit today (recharge + MFS) |
+| Cash Balance | Cash in hand (for selected branch) |
+| Wallet Balance | Combined bKash/Nagad/Rocket balance (for branch) |
+
+**Branch:** At the top, pick your shop (**Main Branch**, **Branch 1**, or **Branch 2**). Numbers change for that branch only.
+
+**Refresh:** Click **Refresh** to update balances after new sales.
+
+---
+
+## Sell mobile recharge
+
+**Open:** Recharge App → **Mobile Recharge Entry** → **New**
+
+### What to fill in
+
+| Field | What to do |
+|-------|------------|
+| **Date** | Usually today (already filled) |
+| **Operator** | Choose GP, Robi, Airtel, Banglalink, or Teletalk |
+| **Amount** | Recharge amount (e.g. 100, 500) |
+| **Commission %** | Often fills automatically; your profit is based on this |
+| **Mobile Number** | Customer number (optional but good to keep) |
+| **Payment Mode** | How the customer paid — see below |
+| **Branch** | Your shop; usually **Main Branch** |
+| **Customer** | Only if customer will pay **later** (Due) |
+
+### Payment Mode — pick the right one
+
+| Mode | When to use |
 |------|-------------|
-| Total Recharge | Sum of today's mobile recharge amounts |
-| Total Cash In | Today's bKash/Nagad/Rocket Cash In volume |
-| Total Cash Out | Today's Cash Out volume |
-| Total Send Money | Today's Send Money volume |
-| Total Profit | Recharge commission + MFS profit (today) |
-| Cash Balance | Cash in hand for selected branch |
-| Wallet Balance | Combined MFS wallet balance for selected branch |
-
-### Service Balance
-
-Live balance for each service:
-
-| Service | Source |
-|---------|--------|
-| GP Flexiload | Grameenphone operator account |
-| Robi Flexiload | Robi operator account |
-| Banglalink | Banglalink operator account |
-| Teletalk | Teletalk operator account |
-| bKash Agent | bKash wallet account |
-| Nagad Agent | Nagad wallet account |
-| Rocket Agent | Rocket wallet account |
-
-### Branch filter
-
-Use the **Branch** dropdown at the top to switch between **Main Branch**, **Branch 1**, or **Branch 2**. All figures update for that cost center.
-
-Click **Refresh** to reload live balances.
-
----
-
-## 5. Master Data
-
-### Mobile Operator
-
-Pre-loaded operators:
-
-| Code | Operator | Default Commission |
-|------|----------|-------------------|
-| GP | Grameenphone | 3% |
-| Robi | Robi | 2.5% |
-| Airtel | Airtel | 2.5% |
-| BL | Banglalink | 2.5% |
-| TT | Teletalk | 2% |
-
-Each operator is linked to a **GL asset account** (operator recharge balance). Commission % auto-fills on new recharge entries but can be changed per transaction.
-
-**Buttons on operator form:**
-
-- **Balance Purchase** — buy more operator float
-- **Refresh Balance** — show current GL balance
-
-### Wallet Provider
-
-Pre-loaded providers:
-
-| Code | Provider | Default Rates |
-|------|----------|---------------|
-| BK | bKash | Cash In 0.40%, Cash Out 1.85% |
-| NG | Nagad | Cash In 0.40%, Cash Out 1.85% |
-| RK | Rocket | Cash In 0.40%, Cash Out 1.85% |
-
-Service rates are editable per provider under the **Service Rates** child table.
-
-### Cost Center (Branch)
-
-Branches are standard ERPNext **Cost Centers**, not a separate Recharge Branch master.
-
-| Cost Center | Purpose |
-|-------------|---------|
-| Main Branch | Default branch for all new transactions |
-| Branch 1 | Second outlet |
-| Branch 2 | Third outlet |
-
-Manage them from **Accounting → Cost Center** if you need to rename or add more.
-
----
-
-## 6. Mobile Recharge
-
-**Path:** Recharge App → **Mobile Recharge Entry**
-
-### Fields
-
-| Field | Required | Notes |
-|-------|----------|-------|
-| Date | Yes | Defaults to today |
-| Operator | Yes | GP, Robi, Airtel, etc. |
-| Amount | Yes | Recharge face value |
-| Commission % | No | Auto-filled from operator; profit = Amount × % |
-| Mobile Number | No | Optional customer number |
-| Payment Mode | Yes | Cash / Due / Float |
-| Customer | Due only | Required when Payment Mode = Due |
-| Branch | Yes | Cost Center; defaults to **Main Branch** |
-| Employee | No | Auto-filled from logged-in user if linked |
-
-### Payment modes
-
-| Mode | When to use | Accounting effect |
-|------|-------------|-------------------|
-| **Cash** | Customer pays cash now | Dr Cash → Cr Operator Wallet + Cr Commission |
-| **Due** | Customer will pay later | Dr Customer Due → Cr Recharge Sales |
-| **Float** | Internal float adjustment | Dr Expense + Dr Commission → Cr Operator Wallet |
+| **Cash** | Customer paid cash now (most common) |
+| **Due** | Customer will pay later — you **must** select the customer |
+| **Float** | Special/internal use — ask manager before using |
 
 ### Steps
 
-1. Open **Mobile Recharge Entry → New**
-2. Select **Operator** and enter **Amount**
-3. Confirm **Commission %** and **Profit**
-4. Choose **Payment Mode** and **Branch**
-5. **Save** → **Submit**
+1. Click **New**.
+2. Select **Operator** and type **Amount**.
+3. Check **Commission** / profit looks right.
+4. Choose **Payment Mode** and **Branch**.
+5. Click **Save**, then **Submit**.
 
-On submit, a **Journal Entry** is created automatically. The **Operator Balance** field is frozen at submit time.
-
-### Cancel
-
-Cancelling a submitted entry also cancels the linked Journal Entry.
+**Important:** After **Submit**, you cannot edit. If wrong, **Cancel** (if allowed) and enter again, or ask manager.
 
 ---
 
-## 7. Wallet / MFS Transactions
+## bKash / Nagad / Rocket (Wallet Transaction)
 
-**Path:** Recharge App → **Wallet Transaction**
+**Open:** Recharge App → **Wallet Transaction** → **New**
 
 ### Service types
 
-| Service | Description |
-|---------|-------------|
-| **Cash In** | Customer deposits cash → credited to MFS wallet |
-| **Cash Out** | Customer withdraws cash from MFS wallet |
-| **Send Money** | Transfer between numbers; profit entered manually |
-| **Payment** | Bill / merchant payment |
+| Service | What customer wants |
+|---------|---------------------|
+| **Cash In** | Customer gives cash → money goes to their MFS account |
+| **Cash Out** | Customer takes cash from their MFS balance |
+| **Send Money** | Money sent to another number |
+| **Payment** | Bill or merchant payment |
 
-### Fields
+### What to fill in
 
-| Field | Notes |
-|-------|-------|
-| Provider | bKash (BK), Nagad (NG), or Rocket (RK) |
-| Service Type | Cash In / Cash Out / Send Money / Payment |
-| Amount | Transaction amount |
-| Rate % | Auto-filled for Cash In, Cash Out, Payment |
-| Profit | Auto-calculated from rate, or manual for Send Money |
-| Branch | Cost Center; defaults to **Main Branch** |
-
-### Profit calculation
-
-- **Cash In / Cash Out / Payment:** Profit = Amount × Rate %
-- **Cash Out:** Customer Paid = Amount + Profit (shown read-only)
-- **Send Money:** Enter profit in the **Cost / Profit** field
+| Field | What to do |
+|-------|------------|
+| **Provider** | bKash, Nagad, or Rocket |
+| **Service Type** | Cash In, Cash Out, Send Money, or Payment |
+| **Amount** | Transaction amount |
+| **Rate % / Profit** | Often calculated for you; for **Send Money** manager may tell you to enter profit |
+| **Branch** | Your shop |
 
 ### Steps
 
-1. Open **Wallet Transaction → New**
-2. Select **Provider** and **Service Type**
-3. Enter **Amount** (rate and profit calculate automatically)
-4. Select **Branch**
-5. **Save** → **Submit**
+1. Click **New**.
+2. Choose **Provider** (e.g. bKash) and **Service Type**.
+3. Enter **Amount**.
+4. Check **Profit** (your charge/commission).
+5. Select **Branch**.
+6. **Save** → **Submit**.
 
-A Journal Entry is posted on submit. **Provider Balance** is frozen at that moment.
-
----
-
-## 8. Balance Purchase (Stock)
-
-When operator or MFS wallet balance runs low, buy more float.
-
-### From Mobile Operator
-
-1. Open the operator (e.g. **GP**)
-2. Click **Balance Purchase**
-3. Fill in:
-   - **Branch** (Cost Center)
-   - **Date**
-   - **Amount**
-   - **Payment Mode:** Cash or Supplier Credit
-   - **Supplier** (required for Supplier Credit)
-4. Submit
-
-### From Wallet Provider
-
-Same steps on **Wallet Provider** (e.g. **bKash**).
-
-### Payment modes
-
-| Mode | Journal Entry |
-|------|---------------|
-| **Cash** | Dr Operator/Wallet Account → Cr Cash |
-| **Supplier Credit** | Dr Operator/Wallet Account → Cr Supplier Due (with Supplier party) |
+For **Cash Out**, the screen may show **Customer Paid** = amount + your profit. Collect that total from the customer.
 
 ---
 
-## 9. Multi-Branch (Cost Center)
+## When balance is low — buy more float
 
-Each branch is an ERPNext **Cost Center**. The same Cash and Wallet GL accounts are shared; branch separation is done through the **Cost Center** tag on every Journal Entry line.
+If GP/Robi recharge balance or bKash/Nagad balance is low, buy more stock (float).
 
-### How branch works
+### Operator recharge balance (GP, Robi, etc.)
 
-- Every **Mobile Recharge Entry** and **Wallet Transaction** has a **Branch** field (Cost Center link)
-- **Main Branch** is selected automatically on new forms
-- Change the branch when recording transactions for Branch 1 or Branch 2
-- Reports and Dashboard can be filtered by branch
+1. Open **Mobile Operator** (e.g. GP).
+2. Click **Balance Purchase**.
+3. Enter **Amount**, **Date**, **Branch**.
+4. **Payment Mode:** Cash (paid from shop cash) or Supplier Credit (ask manager).
+5. Submit.
 
-### Per-branch tracking
+### MFS balance (bKash, Nagad, Rocket)
 
-| Item | How it is tracked |
-|------|-------------------|
-| Cash | GL balance filtered by cost center |
-| Wallet | GL balance filtered by cost center |
-| Profit | Sum of commission/profit for that cost center |
-| Today's activity | Dashboard & reports filtered by branch |
+1. Open **Wallet Provider** (e.g. bKash).
+2. Click **Balance Purchase**.
+3. Same as above.
 
-No separate chart of accounts per branch is needed.
+You can click **Refresh Balance** on operator/provider screen to see current balance.
 
 ---
 
-## 10. Accounting
+## Branches (multiple shop locations)
 
-### Auto-created accounts
+If you have more than one shop:
 
-| Type | Examples |
-|------|----------|
-| **Assets** | Cash, GP/Robi/… Recharge Balance, bKash/Nagad/Rocket Balance |
-| **Income** | Recharge Commission, Recharge Sales, bKash/Nagad/Rocket Commission |
-| **Expense** | Recharge Expense, Salary, Rent, Electricity, Internet |
-| **Liabilities** | Customer Due, Supplier Due |
+- Every recharge and wallet entry has a **Branch** field.
+- Always pick the **correct branch** before Submit.
+- Default is often **Main Branch** — change it if you work at Branch 1 or Branch 2.
+- Dashboard and reports can show **one branch at a time**.
 
-### Journal Entry on submit
-
-**Mobile Recharge (Cash)** — example: ৳1,000 recharge, 3% commission:
-
-```
-Dr  Cash                     1,000
-    Cr  Operator Wallet        970
-    Cr  Recharge Commission     30
-```
-
-**Wallet Cash Out** — example: ৳5,000 cash out, ৳92.50 profit:
-
-```
-Dr  Cash                   5,092.50
-    Cr  bKash Wallet       5,000.00
-    Cr  bKash Commission      92.50
-```
-
-**Balance Purchase (Cash):**
-
-```
-Dr  Operator/Wallet Account
-    Cr  Cash
-```
-
-All entries include the transaction's **Cost Center** on every account row.
-
-### View journal entries
-
-On any submitted Mobile Recharge Entry or Wallet Transaction, open the linked **Journal Entry** from the Accounting section.
+Wrong branch = wrong totals for that shop. Double-check before Submit.
 
 ---
 
-## 11. Cash Expenses
+## Reports — end of day and checking profit
 
-Record shop expenses (rent, salary, electricity, internet) using standard ERPNext **Journal Entry**:
+**Open:** Recharge App → **Reports**
 
-1. Go to **Accounting → Journal Entry → New**
-2. Debit the expense account (e.g. Rent, Salary)
-3. Credit **Cash**
-4. Add the correct **Cost Center** (branch)
-5. Submit
+| Report | Use it for |
+|--------|------------|
+| **Daily Cash Book** | Match physical cash with system at day end |
+| **Recharge Report** | How much recharge per operator (GP, Robi, …) |
+| **bKash / Nagad / Rocket Report** | MFS activity by service type |
+| **Profit Report** | Total profit by day, week, or month |
+| **Commission Report** | Commission from recharge and MFS |
 
-These appear in the **Daily Cash Book** report under **Cash Expenses**.
+### Daily Cash Book (most important at closing)
 
----
+1. Open **Daily Cash Book**.
+2. Set **Date** = today (or the day you are closing).
+3. Set **Branch** = your shop.
+4. Run the report.
+5. Compare **Closing Cash** with cash in your drawer.
 
-## 12. Reports
-
-All reports are under **Recharge App → Reports**. Use the **Branch** filter (Cost Center) where available.
-
-### Daily Cash Book
-
-Day-end cash position for a selected date and branch.
-
-- Opening / Closing Cash Balance
-- Recharge cash received & commission
-- Wallet Cash In received
-- MFS charges (Cash In, Cash Out, Send Money, Payment)
-- Balance purchases paid in cash
-- Cash expenses from Journal Entry
-
-### Recharge Report
-
-Operator-wise summary: GP, Robi, Airtel, Banglalink, Teletalk — transaction count, total amount, commission.
-
-### bKash / Nagad / Rocket Report
-
-Provider-specific breakdown by service type (Cash In, Cash Out, Send Money where applicable).
-
-### Profit Report
-
-Recharge profit + wallet profit grouped by period:
-
-- Daily / Weekly / Monthly / Yearly
+If numbers do not match, check:
+- Did you Submit all today’s entries?
+- Wrong branch selected?
+- Expenses recorded? (rent, salary — manager usually enters these)
 
 ### Commission Report
 
-| View | Shows |
-|------|-------|
-| **Operator Wise** | Recharge commission per operator |
-| **Service Wise** | MFS profit per provider + service type |
+- **Operator Wise** — recharge commission per mobile company.
+- **Service Wise** — MFS profit per bKash/Nagad/Rocket service.
 
 ---
 
-## 13. Daily Workflow
+## A simple daily routine
 
-A typical day at the shop:
+### Morning
 
-```
-Morning
-  └─ Open Recharge Dashboard → check balances & yesterday's position
+1. Open **Recharge Dashboard**.
+2. Select your **Branch**.
+3. Check **Cash Balance** and **Wallet Balance**.
+4. If balance is low, tell manager (may need **Balance Purchase**).
 
-During the day
-  ├─ Mobile Recharge Entry  → each flexiload/recharge sale
-  ├─ Wallet Transaction     → each bKash/Nagad/Rocket service
-  └─ Balance Purchase       → when float is low (operator or wallet)
+### During the day
 
-Evening
-  ├─ Daily Cash Book        → reconcile physical cash vs system
-  ├─ Profit Report          → check today's earnings
-  └─ Journal Entry          → record rent/salary/other expenses if any
-```
+- Each **recharge sale** → **Mobile Recharge Entry** → Submit.
+- Each **bKash/Nagad/Rocket** job → **Wallet Transaction** → Submit.
+- Do not leave entries as **Saved only** — always **Submit** when done.
 
-### Tips
+### Evening
 
-- Always confirm **Branch** before submitting — it defaults to Main Branch
-- Use **Refresh Balance** on operator/provider forms to check float before large transactions
-- Submit transactions the same day for accurate Daily Cash Book
-- Cancel and re-enter if a wrong amount was submitted (do not edit submitted docs)
+1. Open **Daily Cash Book** for today and your branch.
+2. Count cash in hand and compare with report.
+3. Open **Profit Report** if manager wants today’s profit.
+4. Tell manager if cash does not match.
 
 ---
 
-## 14. Troubleshooting
+## Common mistakes — avoid these
 
-### "Account is not set" error on submit
-
-Run setup to create and link accounts:
-
-```bash
-bench --site your-site execute recharge_app.install.after_migrate
-```
-
-Then check **Recharge App Settings** and **Mobile Operator / Wallet Provider** asset accounts.
-
-### Branch (Cost Center) is empty
-
-Main Branch should auto-fill. If not:
-
-```bash
-bench --site your-site execute recharge_app.install.after_migrate
-bench --site your-site clear-cache
-```
-
-Hard-refresh the browser (Ctrl+Shift+R).
-
-### Migrate error about Recharge Branch
-
-The old Recharge Branch doctype has been removed. Run:
-
-```bash
-bench --site your-site execute recharge_app.patches.remove_recharge_branch_doctypes.execute
-bench --site your-site migrate
-```
-
-### Dashboard / reports show zero
-
-- Confirm transactions are **Submitted** (not just saved)
-- Check the **Branch** filter matches the cost center on your transactions
-- Confirm the **date range** in reports includes your transaction dates
-
-### Operator / wallet balance looks wrong
-
-Balances come from the GL account. Run **Balance Purchase** if float was added outside the system, or post a correcting Journal Entry.
+| Mistake | What happens | What to do |
+|---------|--------------|------------|
+| Forgot to **Submit** | Sale not in reports | Open draft, Submit |
+| Wrong **Branch** | Wrong shop totals | Cancel if possible, re-enter with correct branch |
+| Wrong **Amount** | Wrong cash/profit | Cancel submitted doc (if allowed) and re-enter |
+| **Due** without customer | System may block | Select customer or use **Cash** |
+| Using **Float** without reason | Confusing accounts | Ask manager first |
 
 ---
 
-## Quick Reference
+## When something goes wrong
 
-| Task | Where to go |
-|------|-------------|
-| Sell a recharge | Mobile Recharge Entry |
-| bKash Cash In/Out | Wallet Transaction |
-| Buy operator float | Mobile Operator → Balance Purchase |
-| Buy MFS float | Wallet Provider → Balance Purchase |
-| Today's summary | Recharge Dashboard |
-| End-of-day cash | Daily Cash Book report |
-| Monthly profit | Profit Report |
-| Change default commission | Mobile Operator form |
-| Change MFS rates | Wallet Provider → Service Rates |
-| Add a new branch | Accounting → Cost Center |
-| Shop expenses | Journal Entry (ERPNext) |
+### Message: “Account is not set”
+
+Tell your **admin**. They need to finish setup in **Recharge App Settings**.
+
+### Branch field is empty
+
+Refresh the page (Ctrl + F5). If still empty, tell admin to run setup again.
+
+### Dashboard or report shows zero
+
+- Check transactions are **Submitted** (green/submitted status), not only Saved.
+- Check **Branch** filter matches the branch you used on entries.
+- Check **Date** on the report includes today.
+
+### Balance looks wrong on screen
+
+Click **Refresh Balance** on the operator or wallet form. If still wrong, manager may need to record a **Balance Purchase** or fix an old mistake.
+
+### You cannot cancel a document
+
+Only users with permission can cancel. Ask your manager.
 
 ---
 
-*Recharge App — built for ERPNext. For technical support, contact your system administrator.*
+## Quick help — where to click
+
+| I want to… | Go here |
+|------------|---------|
+| Sell recharge | Mobile Recharge Entry → New |
+| bKash Cash In / Cash Out | Wallet Transaction → New |
+| See today’s totals | Recharge Dashboard |
+| Check cash at closing | Daily Cash Book (report) |
+| See monthly profit | Profit Report |
+| Buy GP/Robi balance | Mobile Operator → Balance Purchase |
+| Buy bKash balance | Wallet Provider → Balance Purchase |
+| Change commission % (manager) | Mobile Operator form |
+| Change bKash rates (manager) | Wallet Provider → Service Rates |
+
+---
+
+## Words you may see
+
+| Word | Simple meaning |
+|------|----------------|
+| **Submit** | Confirm and save the sale officially |
+| **Cancel** | Reverse a submitted sale (if allowed) |
+| **Branch** | Which shop location |
+| **Operator** | Mobile company (GP, Robi, …) |
+| **Provider** | MFS company (bKash, Nagad, Rocket) |
+| **Float** | Prepaid balance you use to serve customers |
+| **Commission / Profit** | Your earning on that transaction |
+| **Due** | Customer will pay later |
+| **Journal Entry** | Behind-the-scenes accounting — staff usually ignore |
+
+---
+
+## Need more help?
+
+- **Day-to-day questions** → your shop manager  
+- **Login, access, setup** → system administrator  
+- **Wrong accounts or install** → technical support / admin only  
+
+---
+
+*Recharge App — simple guide for shop users. Managers and admins handle settings and installation.*
